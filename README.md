@@ -9,6 +9,8 @@ PPO agent trained to market-make in a simulated limit order book, compared again
 | Mean final P&L | **31.8** | 24.4 |
 | Std final P&L | **1.1** | 11.8 |
 | Sharpe (P&L) | **~30** | ~2.1 |
+
+Here "Sharpe" is mean divided by std of final P&L across 50 evaluation episodes (seeds 100 to 149), not a time-series Sharpe. All of it is from the synthetic environment below, where a fill happens with probability `exp(-offset/0.05)` and there is no queue.
 | Mean \|inventory\| at end | **0.4** | 16.4 |
 
 PPO learns tighter inventory control than A-S. The A-S model accumulates large inventory because the continuous optimal offsets cannot be expressed accurately in the 6-tick discrete action space — the quantization error impairs its skew.
@@ -41,6 +43,8 @@ Parameters: γ=0.1 (risk aversion), κ=20 (=1/fill_decay), σ=0.02. Continuous o
 Implements the same `predict(obs, deterministic)` interface as SB3 models — drop-in for all evaluation code.
 
 ## Setup
+
+The trained PPO checkpoint used for the table is committed at `models/ppo_mm_final.zip` (loads with `PPO.load("models/ppo_mm_final")`; re-evaluating it on the default config reproduces 31.75 mean and 1.05 std). Retrain with `scripts/train.py` if you want your own.
 
 Requires [lob-simulator](https://github.com/Akshith-Gandham/lob-simulator) for the LOB-based environment.
 
