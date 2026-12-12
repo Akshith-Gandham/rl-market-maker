@@ -10,7 +10,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Generate 4-page research PDF")
     parser.add_argument("--output", default="results/report.pdf")
     parser.add_argument("--tb-log-dir", default="tensorboard_logs/")
-    parser.add_argument("--author", default="Veda Kumar Gandham")
+    parser.add_argument("--author", default="Akshith Gandham")
     args = parser.parse_args()
 
     generate_report(

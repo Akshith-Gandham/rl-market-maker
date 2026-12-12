@@ -120,7 +120,7 @@ def generate_report(
     as_grid_path: str = "results/as_grid.npy",
     sensitivity_path: str = "results/sensitivity.parquet",
     tb_log_dir: str = "tensorboard_logs/",
-    author: str = "Veda Kumar Gandham",
+    author: str = "Akshith Gandham",
 ):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
 
