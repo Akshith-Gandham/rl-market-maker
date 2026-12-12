@@ -18,7 +18,7 @@ from src.analysis.sensitivity import sweep_informed_fraction
 
 
 def main(config_path: str, model_path: str, n_episodes: int, use_lob: bool = False):
-    with open(config_path) as f:
+    with open(config_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
     os.makedirs("results", exist_ok=True)

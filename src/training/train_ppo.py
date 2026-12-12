@@ -22,7 +22,7 @@ def _env_factory(cfg_env: dict):
 
 
 def train(config_path: str = "configs/default.yaml") -> PPO:
-    with open(config_path) as f:
+    with open(config_path, encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
 
     cfg_env = cfg["env"]
