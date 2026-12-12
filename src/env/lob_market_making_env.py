@@ -1,25 +1,15 @@
 from __future__ import annotations
 
-import os
-import sys
-
 import gymnasium as gym
 import numpy as np
 
-_LOBSIM_DIR = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "..", "..", "LOBsimulator")
-)
-if _LOBSIM_DIR not in sys.path:
-    sys.path.insert(0, _LOBSIM_DIR)
-
 try:
-    from lobsim._engine import LimitOrderBook, Order
+    from lobsim.engine import LimitOrderBook, Order
     from lobsim.metrics.pnl import PnLTracker
     from lobsim.simulator import OrderFlowSimulator
 except ImportError as exc:
     raise ImportError(
-        "lobsim Cython extension not found. "
-        f"Build it: cd {_LOBSIM_DIR!r} && python setup.py build_ext --inplace"
+        "lobsim not installed. Install the sibling repo: pip install ../lob-simulator"
     ) from exc
 
 _MM_TRADER_ID = 1
@@ -179,8 +169,10 @@ class LOBMarketMakingEnv(gym.Env):
         # Draw and submit one incoming IOC order from the flow model
         incoming = self._flow.next_order(self._true_price, self.mid)
         flow_tid = _INFORMED_TRADER_ID if incoming.is_informed else _UNINFORMED_TRADER_ID
+        flow_oid = self._next_oid
+        self._next_oid += 1
         flow_trades = _safe_submit(self._book, Order(
-            order_id=incoming.order_id,
+            order_id=flow_oid,
             side=incoming.side,
             price=incoming.price_tick,
             quantity=incoming.quantity,
